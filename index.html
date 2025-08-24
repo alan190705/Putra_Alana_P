@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portofolio - Putra Alana</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-color: #bb86fc; /* Aksen ungu yang elegan */
+            --secondary-color: #03dac6; /* Aksen cyan */
+            --background-dark: #121212; /* Latar belakang hitam gelap */
+            --card-bg: #1e1e1e; /* Warna kartu lebih terang dari latar */
+            --text-light: #e0e0e0; /* Teks utama */
+            --text-subtle: #b3b3b3; /* Teks pendukung */
+            --border-radius: 8px;
+            --box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Inter', sans-serif;
+            background-color: var(--background-dark);
+            color: var(--text-light);
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+        
+        /*--- Header ---*/
+        header {
+            background: var(--background-dark);
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        header .logo h1 {
+            font-weight: 700;
+            font-size: 1.5rem;
+            margin: 0;
+            color: var(--text-light);
+        }
+
+        nav a {
+            color: var(--text-subtle);
+            margin-left: 25px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        nav a:hover {
+            color: var(--primary-color);
+        }
+
+        /*--- Bagian Utama ---*/
+        section {
+            padding: 100px 50px;
+            text-align: center;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        h2 {
+            font-weight: 700;
+            font-size: 2.5rem;
+            color: var(--text-light);
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 4px;
+            background-color: var(--primary-color);
+            border-radius: 2px;
+        }
+
+        /*--- Tentang ---*/
+        .about-hero {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 80px;
+            text-align: left;
+            padding-top: 100px;
+        }
+
+        .about-hero img {
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            object-fit: cover;
+            box-shadow: var(--box-shadow);
+            border: 6px solid var(--primary-color);
+            transition: transform 0.4s ease;
+        }
+
+        .about-hero img:hover {
+            transform: scale(1.05);
+        }
+
+        .about-content {
+            flex-grow: 1;
+        }
+
+        .about-content h2 {
+            text-align: left;
+            font-size: 3rem;
+        }
+        
+        .about-content h2::after {
+            left: 0;
+            transform: none;
+        }
+
+        .about-content p {
+            max-width: 600px;
+            font-size: 1.1rem;
+            color: var(--text-subtle);
+        }
+
+        /*--- Layanan & Proyek ---*/
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            width: 100%;
+        }
+
+        .card {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            text-align: center;
+        }
+
+        .card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .card i {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+        
+        .card h3 {
+            color: var(--text-light);
+            margin-top: 0;
+            font-weight: 600;
+        }
+
+        .card p {
+            color: var(--text-subtle);
+        }
+        
+        .card a {
+            color: var(--secondary-color);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .card a:hover {
+            text-decoration: underline;
+        }
+
+        /*--- Kontak ---*/
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 1.1rem;
+            color: var(--text-light);
+            transition: color 0.3s ease;
+        }
+
+        .contact-item i {
+            color: var(--primary-color);
+            font-size: 1.8rem;
+        }
+        
+        /*--- Responsifitas ---*/
+        @media (max-width: 768px) {
+            .about-hero {
+                flex-direction: column;
+                text-align: center;
+                gap: 40px;
+            }
+            .about-content h2 {
+                text-align: center;
+            }
+            .about-content h2::after {
+                left: 50%;
+                transform: translateX(-50%);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            <h1>Putra Alana</h1>
+        </div>
+        <nav>
+            <a href="#tentang">Tentang</a>
+            <a href="#layanan">Layanan</a>
+            <a href="#proyek">Proyek</a>
+            <a href="#kontak">Kontak</a>
+        </nav>
+    </header>
+
+    <section id="tentang" class="about-hero">
+        <img src="gambar/ALAN.jpg" alt="Foto Profil Putra Alana">
+        <div class="about-content">
+            <h2>Tentang Saya</h2>
+            <p>
+                Saya Putra Alana Prasetya, seorang lulusan SMK Multimedia dengan pengalaman lebih dari 2 tahun di bidang IT Support dan 
+                Implementasi Sistem Informasi Manajemen Rumah Sakit (SIMRS). Terbiasa menangani troubleshooting 
+                hardware/software, instalasi jaringan, serta berkomunikasi langsung dengan user dalam menyelesaikan 
+                kendala teknis. Memiliki kemampuan dokumentasi, analisa masalah teknis, serta koordinasi tim dengan baik. 
+                Cepat belajar dan adaptif terhadap sistem atau teknologi baru.
+            </p>
+        </div>
+    </section>
+
+    <section id="layanan">
+        <h2>Layanan</h2>
+        <div class="grid-container">
+            <div class="card">
+                <i class="fa-solid fa-desktop"></i>
+                <h3>IT Support</h3>
+                <p>Menyediakan dukungan teknis untuk hardware, software, dan jaringan komputer.</p>
+            </div>
+            <div class="card">
+                <i class="fa-solid fa-hospital"></i>
+                <h3>Implementasi SIMRS</h3>
+                <p>Mengimplementasikan dan mengelola Sistem Informasi Manajemen Rumah Sakit.</p>
+            </div>
+            <div class="card">
+                <i class="fa-solid fa-wrench"></i>
+                <h3>Spesialis Hardware</h3>
+                <p>Menangani perbaikan, instalasi, dan pemeliharaan perangkat keras.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="proyek">
+        <h2>Proyek</h2>
+        <div class="grid-container">
+            <div class="card">
+                <h3>Proyek A</h3>
+                <p>
+                    Deskripsi singkat proyek di bidang IT Support.
+                    <br><a href="#">Lihat Detail</a>
+                </p>
+            </div>
+            <div class="card">
+                <h3>Proyek B</h3>
+                <p>
+                    Deskripsi singkat proyek implementasi SIMRS di sebuah klinik.
+                    <br><a href="#">Lihat Detail</a>
+                </p>
+            </div>
+            <div class="card">
+                <h3>Proyek C</h3>
+                <p>
+                    Deskripsi singkat proyek instalasi dan konfigurasi jaringan.
+                    <br><a href="#">Lihat Detail</a>
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section id="kontak">
+        <h2>Kontak</h2>
+        <div class="contact-info">
+            <div class="contact-item">
+                <i class="fa-solid fa-envelope"></i>
+                <span>putraalanaprasetya@gmail.com</span>
+            </div>
+            <div class="contact-item">
+                <i class="fa-solid fa-phone"></i>
+                <span>0813-1608-4122</span>
+            </div>
+            <div class="contact-item">
+                <i class="fa-brands fa-linkedin"></i>
+                <a href="#" target="_blank">LinkedIn Putra</a>
+            </div>
+        </div>
+    </section>
+
+</body>
+</html>
